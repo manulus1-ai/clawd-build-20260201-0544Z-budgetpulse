@@ -1,0 +1,43 @@
+<div class="app">
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="topbar__logo" aria-hidden="true"></div>
+      <div>
+        <div class="topbar__title">BudgetPulse</div>
+        <div class="topbar__sub">Week {{ weekStart() }} → {{ weekEnd() }}</div>
+      </div>
+    </div>
+
+    <div class="topbar__stat" aria-label="Total spent this week">
+      <div class="topbar__statLabel">Spent</div>
+      <div class="topbar__statValue">{{ formatMoney(totalSpent()) }}</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <nav class="bottomnav" aria-label="Primary">
+    <a routerLink="/dashboard" routerLinkActive="is-active" class="bottomnav__item">
+      <span class="bottomnav__icon" aria-hidden="true">◔</span>
+      <span>Pulse</span>
+    </a>
+    <a routerLink="/add" routerLinkActive="is-active" class="bottomnav__item bottomnav__item--primary">
+      <span class="bottomnav__icon" aria-hidden="true">＋</span>
+      <span>Add</span>
+    </a>
+    <a routerLink="/review" routerLinkActive="is-active" class="bottomnav__item">
+      <span class="bottomnav__icon" aria-hidden="true">≋</span>
+      <span>Review</span>
+    </a>
+    <a routerLink="/challenge" routerLinkActive="is-active" class="bottomnav__item">
+      <span class="bottomnav__icon" aria-hidden="true">✦</span>
+      <span>Challenge</span>
+    </a>
+    <a routerLink="/settings" routerLinkActive="is-active" class="bottomnav__item">
+      <span class="bottomnav__icon" aria-hidden="true">⚙</span>
+      <span>Settings</span>
+    </a>
+  </nav>
+</div>
